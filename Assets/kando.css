@@ -1,0 +1,128 @@
+/* KanDo 1.0.0. The defaults follow Kanboard's theme variables, so the light, dark, and auto themes all work. A skin overrides the --kando-* variables on body. */
+:root {
+    --kando-surface: var(--body-background-color, #fff);
+    --kando-text: var(--color-primary, #333);
+    --kando-muted: var(--color-light, #777);
+    --kando-accent: var(--link-color-primary, #36c);
+    --kando-border: color-mix(in srgb, var(--kando-text) 18%, transparent);
+    --kando-selected: color-mix(in srgb, var(--kando-accent) 16%, transparent);
+    --kando-focus: var(--kando-accent);
+    --kando-radius: 8px;
+    --kando-shadow: 0 16px 48px rgba(0, 0, 0, .3);
+    --kando-font: inherit;
+    --kando-row: 36px;
+}
+.kando-root {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    color: var(--kando-text);
+    font-family: var(--kando-font);
+    font-size: 14px;
+}
+.kando-root[hidden] { display: none; }
+.kando-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .35); }
+.kando-dialog {
+    position: relative;
+    margin: 12vh auto 0;
+    width: min(640px, calc(100vw - 32px));
+    display: flex;
+    flex-direction: column;
+    background: var(--kando-surface);
+    color: var(--kando-text);
+    border: 1px solid var(--kando-border);
+    border-radius: var(--kando-radius);
+    box-shadow: var(--kando-shadow);
+    overflow: hidden;
+    animation: kando-in .12s ease-out;
+}
+@keyframes kando-in { from { opacity: 0; transform: translateY(-6px); } }
+.kando-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--kando-border); }
+.kando-bar > .fa { color: var(--kando-muted); }
+.kando-root input.kando-input,
+.kando-root input.kando-input:focus {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    margin: 0;
+    padding: 0 4px;
+    border: 0 !important;
+    background: transparent;
+    color: inherit;
+    font-size: 16px;
+    box-shadow: none !important;
+    outline: none;
+}
+/* The focus ring is the outline, in the focus color. The !important beats skins and themes that draw their own white ring. */
+.kando-root input.kando-input:focus,
+.kando-root input.kando-input:focus-visible { outline: 2px solid var(--kando-focus) !important; outline-offset: 0 !important; }
+.kando-settings input:focus,
+.kando-settings select:focus,
+.kando-settings input[type="color"]:focus-visible {
+    border-color: var(--kando-focus);
+    outline: 2px solid var(--kando-focus);
+    outline-offset: 0;
+    box-shadow: none;
+}
+.kando-bar:focus-within { box-shadow: inset 0 -2px 0 var(--kando-focus); }
+.kando-button:focus-visible { outline: 2px solid var(--kando-focus, #36c); outline-offset: 2px; }
+.kando-list { box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 8px; max-height: calc(100vh - 12vh - 110px); }
+.kando-list:focus,
+.kando-list:focus-visible { outline: 2px solid var(--kando-focus) !important; outline-offset: -2px !important; }
+/* The grip under the list. Drag it to show more rows, double-click to go back to eight. */
+.kando-grip { position: relative; flex: none; height: 14px; border-top: 1px solid var(--kando-border); cursor: ns-resize; touch-action: none; }
+.kando-grip::after { content: ""; position: absolute; left: 50%; top: 5px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: color-mix(in srgb, var(--kando-text) 35%, transparent); }
+.kando-grip:hover::after { background: var(--kando-accent); }
+.kando-heading {
+    padding: 8px 14px 4px;
+    color: var(--kando-muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.kando-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--kando-row);
+    padding: 0 14px;
+    cursor: pointer;
+}
+.kando-option .fa { flex: none; color: var(--kando-muted); }
+.kando-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kando-meta { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--kando-muted); font-size: 12px; }
+.kando-option.kando-active { background: var(--kando-selected); box-shadow: inset 3px 0 0 var(--kando-accent); }
+.kando-option.kando-active .fa { color: var(--kando-accent); }
+.kando-empty { padding: 16px 14px; color: var(--kando-muted); }
+.kando-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html.kando-open { overflow: hidden; }
+
+/* The header button sits before the notification bell in core's header. */
+.kando-button {
+    margin: 0 6px 0 0;
+    padding: 2px 6px;
+    border: 0;
+    background: none;
+    color: var(--color-light, #777);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    vertical-align: middle;
+}
+.kando-button:hover { color: var(--link-color-primary, #36c); }
+
+@media (max-width: 767px) {
+    .kando-root { --kando-row: 44px; }
+    .kando-list { max-height: calc(100vh - 110px); }
+    .kando-dialog { margin: 0; width: 100%; border-width: 0 0 1px; border-radius: 0 0 var(--kando-radius) var(--kando-radius); }
+    .kando-root input.kando-input { height: 44px; }
+    .kando-button { min-width: 44px; min-height: 44px; }
+    .kando-meta { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kando-dialog { animation: none; }
+}
+@media print {
+    .kando-root, .kando-button { display: none !important; }
+}

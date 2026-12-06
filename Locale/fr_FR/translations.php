@@ -1,0 +1,27 @@
+<?php
+
+return array(
+    'A command modal: press Cmd-K or Ctrl-K to find tasks and projects and run commands.' => 'Une fenêtre de commandes : appuyez sur Cmd-K ou Ctrl-K pour trouver des tâches et des projets et lancer des commandes.',
+    'Command modal' => 'Fenêtre de commandes',
+    'Search tasks, projects, spaces, and commands' => 'Chercher des tâches, des projets, des espaces et des commandes',
+    'Search tasks, projects, and commands' => 'Chercher des tâches, des projets et des commandes',
+    'Search and run commands.' => 'Chercher et lancer des commandes.',
+    '%s results' => '%s résultats',
+    '1 result' => '1 résultat',
+    'No results' => 'Aucun résultat',
+    'Searching' => 'Recherche en cours',
+    'Sign in again' => 'Se reconnecter',
+    'Search is not available right now.' => 'La recherche n\'est pas disponible pour le moment.',
+    'Close' => 'Fermer',
+    'Pages' => 'Pages',
+    'This project' => 'Ce projet',
+    'Commands' => 'Commandes',
+    'KanDo settings' => 'Réglages de KanDo',
+    '%s settings' => 'Réglages de %s',
+    'Shortcut' => 'Raccourci',
+    'Cmd-K or Ctrl-K' => 'Cmd-K ou Ctrl-K',
+    'Cmd-Shift-K or Ctrl-Shift-K' => 'Cmd-Maj-K ou Ctrl-Maj-K',
+    'Off (click the KanDo header button instead)' => 'Désactivé (cliquez plutôt sur le bouton KanDo de l\'en-tête)',
+    'Open with /' => 'Ouvrir avec /',
+    'The / key only opens the modal when you are not typing in a field.' => 'La touche / n\'ouvre la modal que si vous n\'êtes pas en train de saisir dans un champ.',
+);
